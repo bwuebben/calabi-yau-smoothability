@@ -53,9 +53,11 @@ The companion preprint [Partial smoothings of Calabi–Yau threefolds with degre
 [Link periods and deformations](https://bwuebben.github.io/papers/toric-link-periods/) describes the full deformation germ for projective Calabi–Yau threefolds with isolated Gorenstein toric singularities. The homology relations between links preserve a cubic obstruction in an explicit projective example.
 
 The companion preprint [A Fano fivefold with a persistent node](https://bwuebben.github.io/papers/persistent-fano-node/)
-constructs a fivefold whose single node survives every small abstract deformation.
-It also gives a sharp smoothing criterion for nodal weighted complete intersections
-when the Hilbert numerator has degree at most seven.
+constructs nonsmoothable nodal Fano varieties in dimension five and in every
+dimension at least seven. In each case a single node persists under every
+small abstract deformation. The paper also gives a sharp smoothing criterion
+for well formed nodal weighted complete intersections when the Hilbert
+numerator has degree at most seven.
 
 Paper 6 retains its original manuscript date of September 29, 2026. Its
 November 2, 2026 revision adds the companion papers’ arXiv identifiers to the
