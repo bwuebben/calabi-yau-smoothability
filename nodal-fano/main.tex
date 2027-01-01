@@ -1,0 +1,690 @@
+\pdfoutput=1
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.2in]{geometry}
+\usepackage{booktabs,adjustbox}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdfauthor={Bernd Johannes Wuebben},
+  pdftitle={A Fano fivefold with a persistent node},
+  pdfsubject={Deformations of nodal Fano varieties},
+  pdfkeywords={Fano varieties, ordinary double points, smoothings, weighted complete intersections}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Def}{\operatorname{Def}}
+\newcommand{\Sing}{\operatorname{Sing}}
+\DeclareMathOperator{\Ext}{Ext}
+
+\title{A Fano fivefold with a persistent node}
+\author{Bernd Johannes Wuebben}
+\date{December 20, 2026.\newline\hspace*{\parindent}This version: January 1, 2027}
+\subjclass[2020]{Primary 14J45, 14B07. Secondary 14M10}
+\keywords{Fano varieties, nodes, smoothings, weighted complete intersections}
+
+\begin{document}
+\begin{abstract}
+We construct a complex Fano fivefold with a single ordinary double
+point at which every small abstract deformation is locally trivial.
+The fivefold is a divisor of bidegree $(1,1)$ on the product of a
+degree-one del Pezzo threefold and projective three-space. Varying
+the weighted sextic defining the threefold and the bilinear form
+defining the divisor gives all small deformations. The base point
+of the fundamental linear system forces the node to persist.
+In a single weighted projective space every well formed nodal Fano
+complete intersection of dimension four, five or six admits a
+smoothing by variation of its equations.
+More generally, let $I$ be the sum of the weights minus the sum
+of the degrees of a well formed nodal weighted complete intersection
+of dimension $n\ge3$. For $n+1-I\leq\nobreak7$, smoothability fails precisely
+when cancelling equal degrees and weights leaves degrees $2,12$
+and weights $1^{n+1},3,4$, where the exponent denotes repetition.
+Exactly one node then persists. A cyclotomic factorization of the
+Hilbert series reduces the proof to a transversality calculation
+on two weighted lines.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+One can smooth an ordinary double point by adding a constant to its
+local equation. On a Fano threefold with only ordinary double points
+one can smooth all of them at once, by Namikawa's theorem on
+Gorenstein terminal Fano threefolds \cite[Theorem~11]{Nam}.
+Robert Friedman asked whether a Fano variety of dimension at least
+four with only ordinary double points can fail to admit a smoothing.
+
+\begin{theorem}\label{th:five}
+There is a Fano fivefold with a single ordinary double point.
+Its semiuniversal deformation has smooth base and is locally trivial
+at the node. Such examples exist in every odd dimension at least five.
+\end{theorem}
+
+We work over $\CC$. A smoothing is a proper flat analytic family
+over a disk with the given central fiber and smooth general fiber.
+We allow arbitrary total space. We call a variety \emph{nodal} if its
+only singularities are ordinary double points. A node \emph{persists}
+if the semiuniversal family is locally analytically trivial there.
+
+There are two difficulties in detecting persistence. First, global
+deformations may fail to vary the nodes independently and still
+smooth them simultaneously. For instance, the Fano hypersurfaces in
+Friedman and Laza \cite[Remark~4.12(iv)]{FL} have too many nodes for
+the map to the local first-order deformations to be surjective.
+A general perturbation of the equation smooths them all.
+
+\newpage
+\noindent Even with just one node, a first-order calculation can miss a smoothing.
+Consider the local family
+\[
+       x_0u_0+x_1u_1+x_2u_2+t(x_0+u_0)=0.
+\]
+Translation of $x_0$ and $u_0$ by $t$ gives $x\cdot u=t^2$ in the
+new coordinates. The infinitesimal deformation is trivial, yet every
+fiber with $t\ne0$ is smooth. The issue is the value of the equation
+at its moving critical point.
+
+\subsection*{A pairing of sections}
+To keep this value zero, take two triples of sections, each with a
+simple common zero, and pair them. Let $H$ be the fundamental line bundle
+on a degree-one del Pezzo threefold $V$, so that $-K_V=2H$ and
+$H^3=1$. Take a basis $x_0,x_1,x_2$ of $H^0(V,H)$ and three
+independent linear forms
+$\ell_0,\ell_1,\ell_2$ on $\PP^3$. The divisor
+\[
+             \sum_{i=0}^2 x_i\ell_i=0
+             \qquad\text{on } V\times\PP^3
+\]
+has a node at the pair of zeros. Indeed, after trivializing the line
+bundles the six sections are local coordinates. As the forms vary, their
+common zero varies holomorphically and the local equation stays the
+same in these coordinates.
+
+Why should an arbitrary deformation of the fivefold preserve this
+description? Keeping $V$ fixed would already overlook the possibility
+of deforming $V$ itself. We write $V$ as a sextic in
+$\PP(1,1,1,2,3)$ and vary the two equations together. The base point
+on the sextic moves along the line of weights $2,3$, and the second
+equation is still a pairing. We show that the classifying map from
+this space of coefficients to the semiuniversal base has a local
+analytic section. Pulling back along the section gives the same local
+coordinates for the semiuniversal family.
+
+\subsection*{One weighted projective space}
+Can one obtain such a fivefold as a complete intersection in a
+single weighted projective space? Write
+$X_{d_1,\ldots,d_c}\subset\PP(a_0,\ldots,a_{n+c})$
+for an $n$-dimensional complete intersection cut out by a homogeneous
+regular sequence of the indicated positive degrees. We say it is \emph{well formed}
+if deleting any one weight leaves greatest common divisor one and
+$X\cap\Sing\PP(a_0,\ldots,a_{n+c})$ has codimension at least two in $X$. Put
+\[
+                I=\sum_i a_i-\sum_j d_j,\qquad b=n+1-I.
+\]
+The \emph{reduced degrees and weights} are the two multisets obtained
+by cancelling all common entries with multiplicity. Exponents on
+weights denote repetition.
+
+\begin{theorem}\label{th:weights}
+Let $X$ be a well formed nodal complete intersection of dimension
+$n\ge3$ in a weighted projective space. Suppose $b\le7$.
+Then $X$ admits a smoothing by varying its equations unless its
+reduced degrees and weights are
+\begin{equation}\label{eq:exception}
+                  (2,12)\qquad\text{and}\qquad(1^{n+1},3,4).
+\end{equation}
+For these reduced data one has $b=7$. Exactly one node then persists,
+and a general small abstract deformation smooths all the other nodes
+simultaneously.
+The general complete intersection of type
+\eqref{eq:exception} has a single node and is Fano precisely for $n\ge7$.
+\end{theorem}
+
+By adjunction $I>0$ in the Fano case, so $b\le n$. Thus every
+well formed nodal Fano complete intersection in one weighted projective
+space smooths in dimensions four through six, in any codimension.
+Together the two theorems give nonsmoothable nodal Fano varieties in
+dimension five and every dimension at least seven. They leave open
+the unrestricted question in dimensions four and six.
+
+In both constructions the singularity occurs where one equation is
+forced to vanish and all its first derivatives vanish as well.
+In the weighted case the Hilbert series controls which base loci can occur. First we show that $X$
+misses the singular locus of the ambient space. The key point is that
+a punctured node in dimension at least three is simply connected.
+Counting equations on coordinate subspaces now shows that for each
+$r>1$ at least as many degrees as weights are divisible by $r$.
+The difference is the exponent of the $r$th cyclotomic polynomial
+in the numerator of the Hilbert series with denominator $(1-t)^{n+1}$.
+
+This numerator has degree $b$. For $b\le7$ the possible factorizations
+leave just two weighted lines on which a reduced equation can be
+forced to vanish at a smooth point of the ambient space. On the line
+of weights $2,5$ every cubic vanishes, but the product of a weight-two
+coordinate and a weight-one coordinate gives a transverse derivative.
+On the line of weights $3,4$ every quadric vanishes to second order.
+The equation of degree twelve cuts this line transversely in one
+point. This accounts for the change at seven.
+
+One further issue arises on special members. Cancellation of a weight
+against a degree uses a linear term whose coefficient may vanish on
+the given member. We cancel only for general equations. In the exceptional
+case we return to the original coefficient space and find that the product of the
+local smoothing parameters of the nodes vanishes identically.
+Irreducibility forces one factor to vanish identically, and the
+general count of one node excludes a second such factor.
+
+\subsection*{Relation to earlier work}
+Minagawa \cite[Example~3.7]{Min} constructed a nonsmoothable
+\emph{weak} Fano threefold with one node. Petracci
+\cite[Theorem~1.2]{Pet} gave a Fano threefold with locally smoothable
+singularities along a curve and no global smoothing.
+In dimension greater than three nodes are $1$-rational
+\cite[Example~2.9]{FL}. They lie outside the hypothesis of
+non-$1$-rational hypersurface singularities in Tenie's smoothing
+theorem \cite[Theorem~1.5]{Ten}. Unobstructedness of the global
+deformations of our nodal Fano varieties also follows from
+\cite[Theorem~4.5]{FL}.
+
+Both base points in the weighted calculation occur in Kawamata's
+examples of linear systems on smooth hypersurfaces
+\cite[Example~3.2(2)--(3)]{Kaw}. Take $d=5$ in~(2) and $d=4$ in~(3).
+The singularity of the general intersection \eqref{eq:exception}
+follows already from Przyjalkowski and Shramov
+\cite[Remark~2.16]{PS}. For $n=6$ the same degrees and weights
+occur in the anticanonical system of \cite[Example~5.9]{PST} with $m=1$.
+Qureshi lists the sevenfold among the
+excluded candidates in his classification of smooth complete intersections
+\cite[supplementary Table~2, no.~1]{Qur}.
+
+Our use of a section of the classifying map follows Tenie's construction
+\cite[Example~4.7 and Remarks~4.8, 4.10]{Ten}. Her form of degree
+$24$ meets the singular line of a quadric at one point with
+multiplicity two. The splitting in her Remark~4.8 gives two nodes.
+The same perturbation of her Fano variant in Remark~4.10 gives a
+Fano variety of dimension $19$ with two nodes. Both simple zeros on
+the line persist under small changes of the equations, so her argument
+already yields a nonsmoothable nodal Fano variety. A transverse cut
+of degree $12$ meets the line just once. Varying the number of
+weight-one coordinates then gives \eqref{eq:exception}.
+Theorem~\ref{th:weights} characterizes when this phenomenon occurs
+for $b\le7$ and identifies a persistent node even on a nodal specialization.
+
+\newpage
+\section{The fivefold}\label{sec:five}
+
+Let $P=\PP(1,1,1,2,3)$ with coordinates $x_0,x_1,x_2,y,z$ in
+the order of the weights. In $P\times\PP^3$ take
+\begin{equation}\label{eq:five}
+ X=\{F=B=0\},\qquad
+ F=x_0^6+x_1^6+x_2^6+y^3+z^2,\qquad
+ B=x_0u_0+x_1u_1+x_2u_2 .
+\end{equation}
+The sextic $V=(F=0)$ misses the two singular coordinate points of
+$P$ and its affine cone is smooth off the vertex. Thus $V$ is smooth,
+$H=\OO_V(1)$ is an ample line bundle and $-K_V=2H$ by adjunction.
+The $x_i$ span $H^0(V,H)$ by the sextic restriction sequence
+\cite[\S1.4.1]{Dol}. They have a single reduced common zero $p$.
+Indeed $y^3+z^2$ cuts the weighted line $\PP(2,3)$ simply at one
+point with trivial stabilizer. In particular $H^3=1$ and the $x_i$
+are coordinates at $p$ after a local trivialization of $H$.
+
+Over $V\setminus\{p\}$ the projection of $X$ is a $\PP^2$-bundle.
+Over $p$ the fiber is $\PP^3$ and the differential of $B$ there is
+$\sum u_i\,dx_i$. It vanishes only at $[0:0:0:1]$. On the chart
+$u_3=1$ the second equation in \eqref{eq:five} is a quadratic form
+of rank six in local coordinates. Thus $X$ has a single node.
+No component lies in the three-dimensional fiber, so $X$ is irreducible.
+It is normal by Serre's criterion, and $-K_X=\OO_X(1,3)$ is ample.
+
+The base locus $\{p\}\times\PP^3$ has trivial conormal bundle.
+H\"oring and Secci's criterion \cite[Lemma~3.1]{HS} already forces a
+singularity on every divisor in this system. See also
+\cite[Example~2.12]{HV} and \cite[Example~3.2]{HS} for products of
+del Pezzo surfaces. We must allow deformations of the threefold $V$
+and account for deformations of $X$ as an abstract variety.
+
+\begin{lemma}\label{lem:section}
+Let $Y$ be a compact reduced local complete intersection in a complex
+manifold $M$, with normal bundle $N$. Suppose $H^1(Y,T_M|_Y)=0$.
+If an embedded deformation over a smooth germ $S$ induces all sections
+of $N$ to first order, then its classifying map to a semiuniversal
+base $\Def(Y)$ admits a local analytic section through the given point.
+Moreover $\Def(Y)$ is smooth.
+\end{lemma}
+
+\begin{proof}
+Take a semiuniversal deformation \cite[\S\S VII.8, VIII.1]{Dou}.
+The conormal sequence is exact on the left since $Y$ is reduced
+and the conormal sheaf is locally free. Applying
+$\operatorname{Hom}_Y(-,\OO_Y)$ and using $H^1(Y,T_M|_Y)=0$ gives a surjection
+$H^0(Y,N)\to\Ext^1_Y(\Omega_Y^1,\OO_Y)=T_0\Def(Y)$.
+Composing with the embedded Kodaira--Spencer map gives the
+differential of the classifying map. Embed this base in $(\CC^e,0)$ with $e$
+its tangent dimension. The composite $S\to(\CC^e,0)$ has surjective
+differential, hence a local section. Since the composite factors
+through $\Def(Y)$, every element of its defining ideal pulls back
+to zero and is therefore zero. The section gives the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:five}]
+Vary $F$ and $B$ in the smooth ambient space $M=P_{\rm reg}\times\PP^3$.
+The family near \eqref{eq:five} is proper by projectivity and flat by
+the relative complete intersection criterion.
+
+For $k\ge-1$ the higher
+cohomology of $\OO_V(k)$ vanishes by Kodaira vanishing. Sections
+lift to weighted polynomials by the restriction sequence of the sextic
+as above.
+
+For $a,b\ge0$ the sequence
+\[
+ 0\longrightarrow\OO_{V\times\PP^3}(a-1,b-1)
+ \xrightarrow{\,B\,}\OO_{V\times\PP^3}(a,b)
+ \longrightarrow\OO_X(a,b)\longrightarrow0
+\]
+and K\"unneth give the same vanishing and lifting for $\OO_X(a,b)$.
+This applies in particular to both summands of
+$N=\OO_X(6,0)\oplus\OO_X(1,1)$. The restricted Euler sequences give
+\[
+ 0\longrightarrow\OO_X^{\oplus2}\longrightarrow
+ \OO_X(1,0)^{\oplus3}\oplus\OO_X(2,0)\oplus\OO_X(3,0)
+ \oplus\OO_X(0,1)^{\oplus4}\longrightarrow T_M|_X\longrightarrow0.
+\]
+Thus $H^1(X,T_M|_X)=0$ and Lemma~\ref{lem:section} applies.
+
+Nearby sextics still meet $\PP(2,3)$ in a single simple point.
+Every nearby second equation has the form $\sum x_i\ell_i(u)=0$
+for three independent linear forms $\ell_i$. At the moving node
+the $x_i$ and the $\ell_i$ are relative coordinates after trivializing
+the two line bundles. The equation in these coordinates is independent
+of the parameters. The coefficient family is the pullback of the
+semiuniversal family by its classifying map. Pulling the local product
+back by the section of Lemma~\ref{lem:section} therefore proves local
+triviality over $\Def(X)$.
+
+For $m\ge3$ take the Fermat sextic in $\PP(1^m,2,3)$ and pair the
+$m$ linear coordinates with the first $m$ coordinates of $\PP^m$.
+Now $-K_V=(m-1)H$ and $-K_X=\OO_X(m-2,m)$, so the same vanishings
+hold. The local equation pairs two sets of $m$ parameters and
+$\dim X=2m-1$. At $m=2$ the anticanonical bundle would be trivial
+on the copy of $V$ over the common zero of the linear forms.
+\end{proof}
+
+\section{Deformations in a weighted projective space}\label{sec:free}
+
+Write $P=\PP(a_0,\ldots,a_{n+c})$ and let $X$ be as in
+Theorem~\ref{th:weights}, for now without the bound on $b$.
+Call a point of $P$ free if the weights of its nonzero coordinates
+have greatest common divisor one. Since $P$ is well formed, this
+is precisely its smooth locus \cite[Lemma~2.2]{PS}.
+
+\begin{lemma}\label{lem:free}
+Every point of $X$ is free.
+\end{lemma}
+
+\begin{proof}
+We adapt \cite[Proposition~2.11]{PS}. At a point with stabilizer of
+order $r>1$, take a smooth local chart with quotient by that
+stabilizer and a single point over the given point. Upstairs impose
+the dehomogenized semi-invariant equations of $X$. Their zero scheme
+has quotient the germ of $X$ by exactness of invariants. Finiteness
+gives the expected dimension upstairs, so the scheme is a local
+complete intersection.
+
+Downstairs delete the nonfree locus and the nodes. The deleted sets
+have codimension at least two downstairs and upstairs. Over the
+complement the map is an \'etale cover of degree $r$. In particular
+the complete intersection upstairs is regular in codimension one,
+hence normal.
+
+The complement in a small representative downstairs is simply
+connected. At a smooth point start with a ball. At a node start with
+a punctured quadratic cone. Its link, by taking real and imaginary
+parts, is the space of orthonormal two-frames in $\mathbb R^{n+1}$,
+an $S^{n-1}$-bundle over $S^n$. Here $n\ge3$. Removing the remaining
+analytic subsets of complex codimension at least two preserves simple
+connectivity by transversality to a stratification. The cover splits,
+and its bounded idempotents extend by normality. Every sheet
+accumulates at the unique point over the center by finiteness.
+The local ring at that point would therefore contain a nontrivial
+idempotent.
+\end{proof}
+
+Consequently $\OO_X(1)$ is ample and invertible, and adjunction
+gives $-K_X=\OO_X(I)$. In particular $X$ is Fano exactly when $I>0$.
+
+\begin{lemma}\label{lem:all}
+The family obtained by varying the defining polynomials of $X$
+admits a local analytic section of its classifying map to $\Def(X)$.
+\end{lemma}
+
+\begin{proof}
+For every integer $k$ the twisted Koszul resolution and
+\cite[\S1.4.1]{Dol} give
+\[
+ H^0(P,\OO_P(k))\twoheadrightarrow H^0(X,\OO_X(k)),\qquad
+ H^i(X,\OO_X(k))=0\quad(0<i<n).
+\]
+Indeed, sheafify the shifted graded resolution. The top cohomology
+of its terms has total degree at least $\dim P-c=n$.
+Thus all sections of $\bigoplus_j\OO_X(d_j)$ lift.
+The Euler sequence on $P_{\rm reg}$ restricted to $X$ has first
+two terms $\OO_X$ and $\bigoplus_i\OO_X(a_i)$, giving
+$H^1(X,T_{P_{\rm reg}}|_X)=0$. Nearby tuples still cut out complete
+intersections in the free locus by properness and upper
+semicontinuity of fiber dimension. They form a flat family there.
+Apply Lemma~\ref{lem:section}.
+\end{proof}
+
+For the comparison of graded and abstract deformation functors
+see also Christophersen and Kleppe \cite[Corollary~6.2]{CK}.
+We will need the section for the original equations, even when
+a variable can be eliminated only after deformation.
+
+\section{The two weighted lines}
+
+Suppose a degree equals a weight $a$. A general equation of that
+degree is linear with nonzero constant coefficient in a chosen variable
+of weight $a$. Eliminating it gives a graph over the remaining variables.
+For a fixed graph the other forms restrict onto all forms of their
+respective degrees, since one may simply omit the chosen variable.
+The graph preserves stabilizers by homogeneity. Thus the general tuple
+reduces to general equations with the reduced degrees and weights,
+and still avoids all nonfree points by Lemma~\ref{lem:free} and
+properness. We make no elimination on the given member.
+
+At a free point let $S$ be the set of distinct weights of its nonzero
+coordinates. We call $S$ its support and say a support is coprime
+if $\gcd S=1$. The forms of degree $d$ have a base point there precisely
+when $d$ lies outside the additive semigroup $\langle S\rangle$.
+Indeed, a monomial can be nonzero there exactly when it uses only
+these coordinates.
+
+\begin{lemma}\label{lem:two}
+Suppose $b\le7$. If a reduced degree is missing from $\langle S\rangle$
+for a set of reduced weights with $\gcd S=1$, then the possibilities are
+\[
+\begin{array}{ccccc}
+ b&\text{degrees}&\text{weights}&S&\text{missing degree}\\ \midrule
+ 6&3,10&1^{n+1},2,5&\{2,5\}&3\\
+ 7&2,12&1^{n+1},3,4&\{3,4\}&2 .
+\end{array}
+\]
+\end{lemma}
+
+\begin{proof}
+For $r\ge1$ put $e_r=\#\{j:r\mid d_j\}-\#\{i:r\mid a_i\}$.
+Then $e_1=-n-1$, and $e_r\ge0$ for $r>1$. Indeed the coordinate
+space of weights divisible by $r$ misses $X$ by Lemma~\ref{lem:free}.
+Only equations of degree divisible by $r$ can restrict nontrivially
+there, so there must be at least as many as there are such coordinates.
+This is the regularity condition of \cite[Definition~4.1]{PST}.
+
+Let $\varphi$ denote Euler's totient. Summing
+$\sum_{r\mid k}\varphi(r)=k$ over the degrees and the weights gives
+\begin{equation}\label{eq:bound}
+                    \sum_{r>1}\varphi(r)e_r=b .
+\end{equation}
+Equivalently, $b$ is the degree of the numerator in
+\[
+ \frac{\prod_j(1-t^{d_j})}{\prod_i(1-t^{a_i})}
+ =\frac{\prod_{r>1}\Phi_r(t)^{e_r}}{(1-t)^{n+1}},
+\]
+where $\Phi_r$ is the $r$th cyclotomic polynomial. This factorization
+appears in Przyjalkowski \cite[Lemma~3.1 and (6)]{Pr} and
+Yu \cite[Lemma~2.3 and (3.2)]{Yu}. We use it in the reverse
+direction to recover the reduced degrees and weights from the exponents.
+
+\newpage
+\noindent Let $c_k$ count degrees equal to $k$ minus weights equal to $k$.
+M\"obius inversion gives
+\[
+       e_k=\sum_{j\ge1}c_{jk},\qquad
+       c_k=\sum_{j\ge1}\mu(j)e_{jk}.
+\]
+For $j>1$ we have $2\mu(j)\le\varphi(j)$, since $\mu(2)=-1$
+and $\varphi(j)\ge2$ for $j>2$. Therefore
+\[
+             c_1\le -n-1+b/2<0
+\]
+by \eqref{eq:bound}, $n\ge3$ and $b\le7$. This is why the argument
+works even without assuming $I>0$. Every remaining degree is at least
+two, so a set $S$ containing $1$ or both $2$ and $3$ represents them all.
+
+Form the multiset $R$ containing $e_r$ copies of each $r>1$.
+For $k>1$ each copy contributes $\mu(r/k)$ to $c_k$ if $k\mid r$.
+The prime power formula for $\varphi$ gives the following complete
+list for $\varphi(r)\le7$. The last two columns give the negative
+and positive contributions before cancellation, omitting $k=1$.
+\[
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$\varphi(r)$ & $r$ & weights $>1$ & degrees\\
+\midrule
+$p-1$ & $p=2,3,5,7$ & --- & $p$\\
+$p(p-1)$ & $p^2$, $p=2,3$ & $p$ & $p^2$\\
+$4$ & $8$ & $4$ & $8$\\
+$p-1$ & $2p$, $p=3,5,7$ & $2,p$ & $2p$\\
+$4$ & $12$ & $4,6$ & $2,12$\\
+$6$ & $18$ & $6,9$ & $3,18$\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\]
+Indeed, each prime power $p^\alpha$ exactly dividing $r$ contributes
+a factor $p^{\alpha-1}(p-1)$ to $\varphi(r)$, so $p\le7$.
+For instance, a copy of $12$ contributes $+1$ to $c_{12},c_2$
+and $-1$ to $c_6,c_4$.
+
+First suppose $b\le6$. If all totients are at most two, the only
+weights above one are drawn from $\{2,3\}$. A totient of six occurs
+alone, and only $r=14$ allows a coprime support above one, namely
+$\{2,7\}$, which represents $14$.
+
+A totient of four leaves room for at most two copies of $2$ or
+one of $3,4,6$. For $r=5$ the only possible weights above one are
+again $2,3$. For $r=8$ a coprime support above one requires the
+additional entry $6$. The support contains $3$ and either $2$ or $4$,
+so represents both $6$ and $8$. For $r=12$ a coprime support above
+one again requires $6$.
+Cancellation leaves weights $3,4$ above one and only degree $12$.
+
+For $r=10$ alone the weights $2,5$ represent $10$. Adding a $2$ to $R$
+cancels the weight $2$, leaving only $5$ above one even if another
+$2$ is added. Adding $4$ instead leaves degrees $4,10$, both even.
+Adding $6$ leaves degrees $6,10$, both represented by every pair
+from $\{2,3,5\}$. Adding $3$ gives the first row of the lemma.
+
+Finally, if $b=7$, remove one copy of $2$ from $R$, possible since
+all the other totients are even. The bound on $c_1$ still holds for
+this shorter list. Restoring the cyclotomic index $2$ adds one to
+$c_2$ and leaves every $c_k$ for $k>2$ unchanged. Thus it either
+cancels a weight $2$ or adds a degree $2$. Cancellation cannot create
+a new support and removes the exceptional support in the first row
+whenever that row occurs. For the new degree to be missing, the list
+with totient sum six must have no remaining weight $2$ and must
+admit a coprime support above one. Among the lists admitting such a support,
+those containing $14$, $10$ or $8$ retain a weight $2$.
+Only $12$ paired with $6$ loses it. Thus
+$R\setminus\{2\}=\{6,12\}$. Here the two entries contribute weights
+$2,3,4,6$ and degrees $6,2,12$ before cancellation. Restoring $2$
+gives the second row.
+\end{proof}
+
+\newpage
+\begin{proof}[Proof of Theorem~\ref{th:weights}]
+On the open set of free points outside the base loci of all the
+reduced linear systems, successive applications of Bertini give smoothness for
+the general tuple. By Lemma~\ref{lem:two} only two lines need attention.
+Write $x_0,\ldots,x_n$ for the weight-one coordinates in these two
+cases and $y,z$ for the other two coordinates.
+
+\smallskip
+\noindent\emph{The line of weights $2,5$.}
+The form of degree ten restricts to
+$Ay^5+Bz^2$, with $AB\ne0$ for general coefficients. It has one
+simple zero with $yz\ne0$, since $y^5/z^2$ is a coordinate on the
+open torus of the line. The cubic has the form
+\[
+                        y\ell(x)+f_3(x).
+\]
+Its differential there is $y\,d\ell$, nonzero for general $\ell$
+and independent of the differential of the other equation.
+Thus the general intersection is smooth also in this case.
+Whenever the general tuple is smooth, join the original equations
+to a general tuple by a pencil. Near the original parameter the
+family is flat as in Lemma~\ref{lem:all}. On the Zariski open set of parameters
+where this argument applies, the singular fibers form a proper closed
+subset by properness. This subset is finite, so a small disk suffices.
+
+\smallskip
+\noindent\emph{The line of weights $3,4$.}
+The form of degree twelve restricts to
+$Ay^4+Bz^3$, again cutting out one simple zero with $yz\ne0$.
+The quadric depends only on the $x_i$. Near this point $z/y$ has
+weight one and is nonzero. The $x_i/(z/y)$ together with $y^4/z^3$
+are local coordinates. Eliminating the last coordinate leaves a
+nondegenerate quadratic form in $n+1$ variables for general coefficients. Thus the general member has
+precisely one node. It avoids the two nonfree points, is connected
+by the Koszul calculation and is normal by Serre's criterion.
+Its anticanonical bundle is $\OO(n-6)$, ample for $n\ge7$.
+
+\smallskip
+\noindent\emph{Special members.}
+Return to a nodal member with the original degrees and weights
+reducing to \eqref{eq:exception}. Take disjoint neighborhoods of
+its nodes. By properness all nearby singularities lie in these
+neighborhoods. Near each node eliminate the equations with independent
+differentials. The remaining equation has a nondegenerate critical
+point, which varies holomorphically by the implicit function theorem.
+By the Morse lemma with parameters the family there has equation
+\[
+                 v_0^2+\cdots+v_n^2=g_i(s)
+\]
+for a holomorphic function on the coefficient germ. A general nearby
+tuple has exactly one node by elimination on the general fiber.
+In particular
+the central fiber cannot be smooth, by openness of smoothness and
+properness. Hence $\prod_i g_i=0$ identically. The coefficient germ is smooth
+and irreducible, so some $g_i$ vanishes identically. Two such factors
+would give two nodes on every nearby member. The unique identically
+zero factor gives a local product, which pulls back by the section
+of Lemma~\ref{lem:all} to the semiuniversal family.
+
+It remains to smooth the other nodes simultaneously. Write $f$ for
+the classifying map and $\sigma$ for its section. The locus in
+$\Def(X)$ where at least one of the other nodes remains singular
+is the union of the zero sets of the corresponding $g_i\circ\sigma$.
+A priori a section could lie in one of the zero sets upstairs.
+Choose a general nearby coefficient tuple $s$. The fiber over $f(s)$
+is isomorphic to the fiber over $s$, so it has just one node.
+The persistent node already accounts for it. Thus $f(s)$ lies outside
+the union, which is consequently a proper analytic subset of the
+smooth germ $\Def(X)$.
+\end{proof}
+
+\subsection*{Acknowledgments}
+I thank Robert Friedman for asking the question that led to this
+paper and for drawing my attention to Tenie's work. I used OpenAI's
+Codex to develop and check the arguments, search the literature,
+and draft and revise the manuscript.
+
+\newpage
+\begin{thebibliography}{PST17}
+
+\bibitem[CK19]{CK}
+J.~A. Christophersen and J.~O. Kleppe,
+\href{https://doi.org/10.1007/s13348-018-0232-z}{\emph{Comparison theorems
+for deformation functors via invariant theory}},
+Collect. Math. \textbf{70} (2019), 1--32.
+
+\bibitem[Dol82]{Dol}
+I.~Dolgachev,
+\href{https://doi.org/10.1007/BFb0101508}{\emph{Weighted projective varieties}},
+in \emph{Group Actions and Vector Fields}, Lecture Notes in Math.
+\textbf{956}, Springer, 1982, 34--71.
+
+\bibitem[Dou74]{Dou}
+A.~Douady,
+\href{https://doi.org/10.24033/asens.1280}{\emph{Le probl\`eme des modules
+locaux pour les espaces $\CC$-analytiques compacts}},
+Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{7} (1974), 569--602.
+
+\bibitem[FL25]{FL}
+R.~Friedman and R.~Laza,
+\href{https://doi.org/10.4310/jdg/1755542830}{\emph{Deformations of singular
+Fano and Calabi--Yau varieties}}, J. Differential Geom. \textbf{131}
+(2025), 65--131. Numbering follows
+\href{https://arxiv.org/abs/2203.04823v7}{arXiv:2203.04823v7}.
+
+\bibitem[HS25]{HS}
+A.~H\"oring and S.~A. Secci,
+\href{https://doi.org/10.1017/S1474748024000604}{\emph{Fano fourfolds with
+large anticanonical base locus}}, J. Inst. Math. Jussieu \textbf{24}
+(2025), 1021--1051.
+
+\bibitem[HV11]{HV}
+A.~H\"oring and C.~Voisin,
+\href{https://doi.org/10.4310/PAMQ.2011.v7.n4.a13}{\emph{Anticanonical
+divisors and curve classes on Fano manifolds}},
+Pure Appl. Math. Q. \textbf{7} (2011), 1371--1393.
+
+\bibitem[Kaw00]{Kaw}
+Y.~Kawamata,
+\href{https://doi.org/10.4310/AJM.2000.v4.n1.a11}{\emph{On effective
+non-vanishing and base-point-freeness}}, Asian J. Math. \textbf{4}
+(2000), 173--182.
+
+\bibitem[Min01]{Min}
+T.~Minagawa, \href{https://doi.org/10.18910/9594}{\emph{Deformations of weak
+Fano $3$-folds with only terminal singularities}},
+Osaka J. Math. \textbf{38} (2001), 533--540.
+
+\bibitem[Nam97]{Nam}
+Y.~Namikawa, \emph{Smoothing Fano $3$-folds},
+J. Algebraic Geom. \textbf{6} (1997), 307--324.
+\href{https://archive.mpim-bonn.mpg.de/id/eprint/561/1/preprint_1995_83.pdf}{Preprint MPIM 95-83}, Theorem~11.
+
+\bibitem[Pet20]{Pet}
+A.~Petracci, \href{https://doi.org/10.1007/s00209-019-02369-8}{\emph{Some
+examples of non-smoothable Gorenstein Fano toric threefolds}},
+Math. Z. \textbf{295} (2020), 751--760.
+
+\bibitem[PST17]{PST}
+M.~Pizzato, T.~Sano and L.~Tasin,
+\href{https://doi.org/10.2140/ant.2017.11.2369}{\emph{Effective nonvanishing
+for Fano weighted complete intersections}},
+Algebra Number Theory \textbf{11} (2017), 2369--2395.
+
+\bibitem[Pr26]{Pr}
+V.~Przyjalkowski, \emph{Hodge level and effective non-vanishing for smooth
+weighted complete intersections},
+\href{https://arxiv.org/abs/2609.11825v2}{arXiv:2609.11825v2} (2026).
+
+\bibitem[PS20]{PS}
+V.~Przyjalkowski and C.~Shramov,
+\href{https://doi.org/10.4310/CNTP.2020.v14.n3.a3}{\emph{Bounds for smooth
+Fano weighted complete intersections}},
+Commun. Number Theory Phys. \textbf{14} (2020), 511--553.
+
+\bibitem[Qur25]{Qur}
+M.~I. Qureshi,
+\href{https://doi.org/10.1007/s44426-025-00020-0}{\emph{On the classification
+of smooth Fano weighted complete intersections}},
+Acta Univ. Sapientiae Math. \textbf{17} (2025), Paper No.~20.
+\href{https://github.com/QureshiMI/Fano-WCI/blob/5347dcf43b95043d042816a18a618d45e1466ca6/Failed-Candidates-Tables.pdf}{Supplementary tables of failed candidates}.
+
+\bibitem[Ten26]{Ten}
+A.~Tenie, \emph{Global smoothing of singular Fano and Calabi--Yau varieties},
+\href{https://arxiv.org/abs/2602.07615v3}{arXiv:2602.07615v3} (2026).
+
+\bibitem[Yu26]{Yu}
+P.~Yu, \emph{Effective non-vanishing for quasi-smooth weighted complete
+intersections}, \href{https://arxiv.org/abs/2612.39030v1}{arXiv:2612.39030v1}
+(2026).
+\end{thebibliography}
+\end{document}
