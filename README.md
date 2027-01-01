@@ -44,7 +44,7 @@ mixed criterion for those degrees.
 | Partial smoothings of Calabi–Yau threefolds with degree-six del Pezzo cone points | [partial-smoothings/](partial-smoothings/README.md) | [PDF](partial-smoothings/main.pdf) | 11 | [Zenodo:24570171](https://doi.org/10.5281/zenodo.24570171) |
 | Local equations for deformations of Calabi–Yau threefolds with del Pezzo cone points | [stratified-smoothing/](stratified-smoothing/README.md) | [PDF](stratified-smoothing/main.pdf) | 10 | [Zenodo:24573015](https://doi.org/10.5281/zenodo.24573015) |
 | Link periods and deformations of Calabi–Yau threefolds with toric singularities | [toric-periods/](toric-periods/README.md) | [PDF](toric-periods/main.pdf) | 16 | [Zenodo:24575797](https://doi.org/10.5281/zenodo.24575797) |
-| A Fano fivefold with a persistent node | [nodal-fano/](nodal-fano/README.md) | [PDF](nodal-fano/main.pdf) | 9 | [Zenodo:25859701](https://doi.org/10.5281/zenodo.25859701) |
+| Nonsmoothable nodal Fano varieties | [nodal-fano/](nodal-fano/README.md) | [PDF](nodal-fano/main.pdf) | 9 | [Zenodo:25859701](https://doi.org/10.5281/zenodo.25859701) |
 
 The companion preprint [Partial smoothings of Calabi–Yau threefolds with degree-six del Pezzo cone points](https://bwuebben.github.io/papers/partial-smoothings-degree-six/) extends the selected-base smoothness theorem to every choice of local components for nodes and degree-six cones, and determines which singularities can persist together. The [integral computations](partial-smoothings/check_examples.sage) reproduce the two compact examples.
 
@@ -52,7 +52,7 @@ The companion preprint [Partial smoothings of Calabi–Yau threefolds with degre
 
 [Link periods and deformations](https://bwuebben.github.io/papers/toric-link-periods/) describes the full deformation germ for projective Calabi–Yau threefolds with isolated Gorenstein toric singularities. The homology relations between links preserve a cubic obstruction in an explicit projective example.
 
-The companion preprint [A Fano fivefold with a persistent node](https://bwuebben.github.io/papers/persistent-fano-node/)
+The companion preprint [Nonsmoothable nodal Fano varieties](https://bwuebben.github.io/papers/persistent-fano-node/)
 constructs nonsmoothable nodal Fano varieties in dimension five and in every
 dimension at least seven. In each case a single node persists under every
 small abstract deformation. The paper also gives a sharp smoothing criterion

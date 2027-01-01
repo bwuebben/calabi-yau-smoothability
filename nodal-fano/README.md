@@ -1,6 +1,6 @@
-# A Fano fivefold with a persistent node
+# Nonsmoothable nodal Fano varieties
 
-Bernd Johannes Wuebben · 20 December 2026 · Revised 1 January 2027 · Preprint, version 3
+Bernd Johannes Wuebben · 20 December 2026 · Revised 1 January 2027 · Preprint, version 4
 
 [PDF](main.pdf) · [Paper page](https://bwuebben.github.io/papers/persistent-fano-node/) · [Zenodo](https://doi.org/10.5281/zenodo.25859701) · [LaTeX](main.tex) · [Source archive](submission-source.tar.gz)
 
